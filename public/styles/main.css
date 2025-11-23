@@ -1,0 +1,41 @@
+header {
+  box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.1);
+}
+.navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.section-logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: black;
+}
+.blog-post {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+.items {
+  display: flex;
+  flex-direction: row;
+  gap: 2.5rem;
+  list-style: none;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+.list-item a {
+  text-decoration: none;
+  color: black;
+}
+footer {
+  text-align: center;
+  padding: 20px 0;
+  background-color: #f1f1f1;
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+}

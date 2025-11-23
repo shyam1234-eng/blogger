@@ -1,0 +1,51 @@
+<%- include('partials/header.ejs') %>
+<h1>Blog Posts</h1>
+<% blogSpots.forEach((post)=>{ %>
+<div
+  class="blog-post"
+  style="border: 1px solid #ccc; padding: 10px; margin: 10px 0"
+>
+  <p><%= post.content %></p>
+
+  <form
+    action="/posts/<%= post.id %>?_method=PUT"
+    method="post"
+    style="display: inline"
+  >
+    <input
+      type="text"
+      name="blog"
+      placeholder="Edit your blog here..."
+      value="<%= post.content %>"
+    />
+    <button type="submit">Edit(Put)</button>
+  </form>
+  <form
+    action="/posts/<%= post.id %>?_method=PATCH"
+    method="post"
+    style="display: inline"
+  >
+    <input type="text" name="blog" placeholder="Edit your blog here..." />
+    <button type="submit">Edit(Patch)</button>
+  </form>
+  <form
+    action="/posts/<%= post.id %>?_method=DELETE"
+    method="post"
+    style="display: inline"
+  >
+    <button type="submit">Delete</button>
+  </form>
+</div>
+<% }); %>
+
+<form action="/submit" method="POST" style="margin-bottom: 20px">
+  <textarea
+    name="blog"
+    rows="4"
+    cols="50"
+    placeholder="Write your blog here..."
+    style="vertical-align: bottom"
+  ></textarea>
+  <button type="submit" style="vertical-align: bottom">Publish Post</button>
+</form>
+<%- include('partials/footer.ejs') %>
